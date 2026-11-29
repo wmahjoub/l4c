@@ -199,6 +199,9 @@ section { padding: 80px 2rem; }
 .bp-stats > div { text-align:center; }
 .bp-stat-val { font-family:var(--serif); font-size:1.6rem; font-weight:700; color:var(--accent); }
 .bp-stat-lbl { font-size:.75rem; color:rgba(255,255,255,.7); }
+.dossierpilot { background: var(--bg); --accent:#2EC4B6; --accent-tx:#0B6E6E; --accent-bg:#E6F7F5; }
+.dossierpilot .bp-tag { border-color: rgba(46,196,182,.45); }
+.dossierpilot .bp-grid > .bp-card { order:-1; }
 
 /* REFERENZ + MISSION/VIDEO */
 .about { background:var(--bg); border-top:1px solid var(--border); }
@@ -300,6 +303,7 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
   .trust { padding:0 1rem 48px; }
   .logo-box { width:calc(50% - .4rem); }
   .bp-grid, .video-grid, .founder-grid { grid-template-columns:1fr; gap:2.5rem; }
+  .dossierpilot .bp-grid > .bp-card { order:0; }
   .stats-inner { grid-template-columns:repeat(2,1fr); row-gap:1.5rem; }
   .footer-inner { grid-template-columns:1fr; gap:2rem; }
   .footer-bottom { flex-direction:column; }
@@ -317,6 +321,7 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
   <ul class="nav-links">
     <li><a href="#leistungen">Leistungen</a></li>
     <li><a href="#belegpilot">BelegPilot.ai</a></li>
+    <li><a href="#dossierpilot">DossierPilot.ai</a></li>
     <li><a href="#referenzen">Referenzen</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -329,6 +334,7 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
 <div class="mobile-menu" id="mobile-menu">
   <a href="#leistungen">Leistungen</a>
   <a href="#belegpilot">BelegPilot.ai</a>
+  <a href="#dossierpilot">DossierPilot.ai</a>
   <a href="#referenzen">Referenzen</a>
   <a href="#team">Team</a>
   <a href="#faq">FAQ</a>
@@ -431,6 +437,41 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
         <div class="bp-stats">
           <div><div class="bp-stat-val">70%</div><div class="bp-stat-lbl">Zeitersparnis bei der Belegerfassung</div></div>
           <div><div class="bp-stat-val">&lt;2s</div><div class="bp-stat-lbl">KI-Lesezeit pro Beleg</div></div>
+          <div><div class="bp-stat-val">0</div><div class="bp-stat-lbl">Externe Server</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOSSIERPILOT -->
+<section class="belegpilot dossierpilot" id="dossierpilot">
+  <div class="sec-inner">
+    <div class="bp-grid">
+      <div>
+        <div class="sec-label">Neu · Für die Pharmaindustrie</div>
+        <h2 class="sec-title">DossierPilot.ai — CMC Dossier AI Writer für Module 3</h2>
+        <p class="sec-sub" style="margin-bottom:0;">DossierPilot hält das Module 3 Ihrer Zulassungsdossiers aktuell: Es liest Laborberichte, gleicht jeden Wert mit dem genehmigten Dossier ab, trägt Änderungen mit Änderungsverfolgung in Word ein und findet Fehler im Bestand. Neue Abschnitte 3.2.S und 3.2.P schreibt es direkt auf Ihrer Word-Vorlage. Vollständig in Ihrer Microsoft-365-Umgebung.</p>
+        <div class="bp-tags">
+          <span class="bp-tag">Module 3 (CTD)</span>
+          <span class="bp-tag">Stabilitätsdaten</span>
+          <span class="bp-tag">Spezifikationen</span>
+          <span class="bp-tag">Variations</span>
+          <span class="bp-tag">Quelle je Wert</span>
+          <span class="bp-tag">Mensch gibt frei</span>
+        </div>
+        <a href="https://dossierpilot.ai" class="bp-link">Mehr erfahren auf dossierpilot.ai →</a>
+      </div>
+      <div class="bp-card">
+        <div class="bp-card-label">So funktioniert DossierPilot.ai</div>
+        <div class="bp-step"><div class="bp-dot">1</div>Auftrag und Laborberichte in Teams</div>
+        <div class="bp-step"><div class="bp-dot">2</div>Werte doppelt ausgelesen</div>
+        <div class="bp-step"><div class="bp-dot">3</div>Abgleich mit dem genehmigten Dossier</div>
+        <div class="bp-step"><div class="bp-dot">4</div>Änderungen in Word, Quelle je Wert</div>
+        <div class="bp-step"><div class="bp-dot">5</div>Prüfung und Freigabe durch Ihr Team</div>
+        <div class="bp-stats">
+          <div><div class="bp-stat-val">4 Min.</div><div class="bp-stat-lbl">bis zum Entwurf eines Abschnitts</div></div>
+          <div><div class="bp-stat-val">10</div><div class="bp-stat-lbl">Befunde im ersten Pilot-Update</div></div>
           <div><div class="bp-stat-val">0</div><div class="bp-stat-lbl">Externe Server</div></div>
         </div>
       </div>
@@ -638,6 +679,7 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
         <li><a href="#leistungen">SharePoint</a></li>
         <li><a href="#leistungen">Power Platform</a></li>
         <li><a href="#belegpilot">BelegPilot.ai</a></li>
+        <li><a href="#dossierpilot">DossierPilot.ai</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -655,6 +697,7 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
         <li><a href="https://belegpilot.ai">belegpilot.ai</a></li>
+        <li><a href="https://dossierpilot.ai">dossierpilot.ai</a></li>
       </ul>
     </div>
   </div>
