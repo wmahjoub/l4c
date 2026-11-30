@@ -206,6 +206,50 @@ a.leistung-card:hover .leistung-more { text-decoration:underline; }
 .dossierpilot .bp-tag { border-color: rgba(46,196,182,.45); }
 .dossierpilot .bp-grid > .bp-card { order:-1; }
 
+/* BELEGPILOT – Erweiterungen */
+.bp-badges { list-style:none; display:flex; flex-wrap:wrap; gap:.5rem; margin:.25rem 0 1.25rem; }
+.bp-badges li { display:inline-flex; align-items:center; gap:.4rem; font-size:.76rem; font-weight:700; color:var(--navy); background:var(--white); border:1px solid var(--border); border-radius:20px; padding:.3rem .8rem; }
+.bp-badges li::before { content:'✓'; color:var(--accent-tx); font-weight:700; }
+.bp-problem { font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--navy); line-height:1.6; margin-bottom:1rem; padding-left:1rem; border-left:3px solid var(--accent); }
+.bp-pilot { margin-top:1.5rem; font-size:.92rem; color:var(--muted); }
+.bp-pilot strong { color:var(--navy); }
+.bp-ctas { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.25rem; }
+.belegpilot:not(.dossierpilot) .bp-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:.75rem; }
+@media(max-width:1100px) { .belegpilot:not(.dossierpilot) .bp-stats { grid-template-columns:repeat(2,1fr); row-gap:1.1rem; } }
+.bp-example { margin-top:1.25rem; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:.9rem 1rem; font-size:.84rem; }
+.bp-example-head { color:var(--white); font-weight:700; margin-bottom:.6rem; display:flex; align-items:center; gap:.5rem; }
+.bp-example-head span { font-size:.65rem; letter-spacing:.08em; text-transform:uppercase; background:rgba(232,160,32,.18); color:var(--accent); border-radius:3px; padding:.1rem .45rem; }
+.bp-example-row { display:flex; justify-content:space-between; gap:1rem; color:rgba(255,255,255,.75); padding:.3rem 0; border-top:1px solid rgba(255,255,255,.08); }
+.bp-example-row strong { color:var(--white); font-weight:600; text-align:right; }
+.bp-example-alert strong { color:var(--accent); }
+.bp-bottom { display:grid; grid-template-columns:1.35fr 1fr; gap:2rem; margin-top:3.5rem; align-items:start; }
+.bp-h3 { font-family:var(--serif); font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:1rem; }
+.bp-compare { width:100%; border-collapse:separate; border-spacing:0; font-size:.86rem; background:var(--white); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.bp-compare th, .bp-compare td { padding:.8rem 1rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); line-height:1.5; }
+.bp-compare tbody tr:last-child th, .bp-compare tbody tr:last-child td { border-bottom:none; }
+.bp-compare thead th { font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--bg); }
+.bp-compare tbody th { font-weight:600; color:var(--navy); width:28%; }
+.bp-compare td { color:var(--muted); }
+.bp-compare .bp-col-us { background:var(--accent-bg); color:var(--navy); font-weight:600; }
+.bp-compare thead .bp-col-us { color:var(--accent-tx); }
+.bp-calc { background:var(--bg); border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:10px; padding:1.5rem; scroll-margin-top:90px; }
+.bp-field { display:block; margin-bottom:.9rem; }
+.bp-field span { display:block; font-size:.8rem; font-weight:600; color:var(--navy); margin-bottom:.3rem; }
+.bp-field input { width:100%; font:inherit; font-size:1rem; padding:.6rem .75rem; border:1px solid var(--border); border-radius:6px; background:var(--white); color:var(--text); }
+.bp-field input:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+.bp-calc-result { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; background:var(--navy); border-radius:8px; padding:1rem; margin-top:.5rem; text-align:center; }
+.bp-calc-val { font-family:var(--serif); font-size:1.6rem; font-weight:700; color:var(--accent); line-height:1.1; }
+.bp-calc-lbl { font-size:.74rem; color:rgba(255,255,255,.75); margin-top:.2rem; }
+.bp-calc-note { font-size:.75rem; color:var(--muted); margin:.75rem 0 1rem; line-height:1.5; }
+.bp-calc-cta { display:block; text-align:center; }
+@media(max-width:900px) { .bp-bottom { grid-template-columns:1fr; } }
+@media(max-width:768px) {
+  .bp-example-row { flex-direction:column; gap:.1rem; }
+  .bp-example-row strong { text-align:left; }
+  .bp-ctas { flex-direction:column; } .bp-ctas a { text-align:center; }
+  .bp-compare { font-size:.8rem; } .bp-compare th, .bp-compare td { padding:.6rem .6rem; }
+}
+
 /* REFERENZ + MISSION/VIDEO */
 .about { background:var(--bg); border-top:1px solid var(--border); }
 .testimonial { background:var(--accent-bg); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:1.5rem 1.75rem; margin-bottom:4rem; max-width:760px; }
@@ -428,29 +472,75 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
       <div>
         <div class="sec-label">Unser Flaggschiff-Produkt</div>
         <h2 class="sec-title">BelegPilot.ai — Vom Beleg-Chaos zur Echtzeit-Kostenkontrolle für jedes Bauprojekt</h2>
-        <p class="sec-sub" style="margin-bottom:0;">BelegPilot.ai automatisiert Ihren gesamten Belegeingang — von der Erfassung bis zur DATEV-Übergabe. GoBD-konform, DSGVO-sicher, vollständig in Ihrer Microsoft 365-Umgebung. In wenigen Tagen live.</p>
+        <ul class="bp-badges" aria-label="Eigenschaften">
+          <li>GoBD-konform</li><li>DSGVO-konform</li><li>E-Rechnung-ready</li><li>Entwickelt in Deutschland</li>
+        </ul>
+        <p class="bp-problem">Lieferscheine liegen im LKW, Rechnungen im Postfach — und ob Menge und Preis stimmen, merkt man oft erst bei der Nachkalkulation.</p>
+        <p class="sec-sub" style="margin-bottom:0;">BelegPilot.ai liest jeden Eingangsbeleg automatisch aus, gleicht Rechnung, Lieferschein und Wiegekarte ab, prüft jeden Preis gegen Angebot und Listenpreis und ordnet die Kosten dem richtigen Bauvorhaben zu. Freigabe in Teams, GoBD-konforme Ablage in SharePoint, Übergabe an DATEV — vollständig in Ihrem eigenen Microsoft-365-Tenant.</p>
         <div class="bp-tags">
           <span class="bp-tag">Rechnungen</span>
           <span class="bp-tag">Lieferscheine</span>
           <span class="bp-tag">Wiegekarten</span>
+          <span class="bp-tag">Preisprüfung gegen Angebot</span>
+          <span class="bp-tag">XRechnung &amp; ZUGFeRD</span>
           <span class="bp-tag">DATEV-Integration</span>
-          <span class="bp-tag">GoBD-konform</span>
-          <span class="bp-tag">DSGVO-konform</span>
+        </div>
+        <p class="bp-pilot"><strong>Pilotprojekt mit Ihren eigenen Belegen</strong> — in wenigen Tagen live, ohne neue Software und ohne neue Logins.</p>
+        <div class="bp-ctas">
+          <a href="https://bookings.cloud.microsoft/book/BelegPilot@Landau4Consulting.de/?ismsaljsauthenabled" class="btn-primary">Pilotprojekt anfragen</a>
+          <a href="#bp-rechner" class="btn-outline">Ersparnis berechnen</a>
         </div>
         <a href="https://belegpilot.ai" class="bp-link">Mehr erfahren auf belegpilot.ai →</a>
       </div>
       <div class="bp-card">
         <div class="bp-card-label">So funktioniert BelegPilot.ai</div>
-        <div class="bp-step"><div class="bp-dot">1</div>Beleg automatisch erkannt & ausgelesen</div>
-        <div class="bp-step"><div class="bp-dot">2</div>Kostenstelle automatisch zugeordnet</div>
-        <div class="bp-step"><div class="bp-dot">3</div>Freigabe in Teams — auch mobil</div>
-        <div class="bp-step"><div class="bp-dot">4</div>GoBD-konforme Ablage in SharePoint</div>
-        <div class="bp-step"><div class="bp-dot">5</div>Übergabe an DATEV via REST API</div>
+        <div class="bp-step"><div class="bp-dot">1</div>Beleg kommt an — PDF, Scan, XRechnung oder ZUGFeRD</div>
+        <div class="bp-step"><div class="bp-dot">2</div>KI liest aus und ordnet Bauvorhaben &amp; Kostenstelle zu</div>
+        <div class="bp-step"><div class="bp-dot">3</div>Mengen gegen Lieferschein &amp; Wiegekarte, Preise gegen Angebot &amp; Listenpreis</div>
+        <div class="bp-step"><div class="bp-dot">4</div>Freigabe in Teams — auch mobil</div>
+        <div class="bp-step"><div class="bp-dot">5</div>GoBD-Ablage in SharePoint &amp; Übergabe an DATEV</div>
+        <div class="bp-example" aria-label="Beispiel einer erkannten Abweichung">
+          <div class="bp-example-head"><span>Beispiel</span>Schotter 0/32: 2 Abweichungen</div>
+          <div class="bp-example-row"><span>Menge</span><strong>Lieferschein 12,0 t · Rechnung 14,0 t</strong></div>
+          <div class="bp-example-row"><span>Preis</span><strong>Angebot 18,50 €/t · Rechnung 21,00 €/t</strong></div>
+          <div class="bp-example-row bp-example-alert"><span>Ergebnis</span><strong>+2,0 t und +2,50 €/t → Freigabe gestoppt</strong></div>
+        </div>
         <div class="bp-stats">
-          <div><div class="bp-stat-val">70%</div><div class="bp-stat-lbl">Zeitersparnis bei der Belegerfassung</div></div>
-          <div><div class="bp-stat-val">&lt;2s</div><div class="bp-stat-lbl">KI-Lesezeit pro Beleg</div></div>
+          <div><div class="bp-stat-val">70%</div><div class="bp-stat-lbl">Zeitersparnis</div></div>
+          <div><div class="bp-stat-val">~99%</div><div class="bp-stat-lbl">Erkennungs&shy;genauigkeit</div></div>
+          <div><div class="bp-stat-val">100+</div><div class="bp-stat-lbl">Belege pro Tag</div></div>
           <div><div class="bp-stat-val">0</div><div class="bp-stat-lbl">Externe Server</div></div>
         </div>
+      </div>
+    </div>
+
+    <div class="bp-bottom">
+      <div class="bp-compare-wrap">
+        <h3 class="bp-h3">BelegPilot.ai im Vergleich</h3>
+        <table class="bp-compare">
+          <thead><tr><th scope="col"></th><th scope="col">Typische Rechnungs&shy;software</th><th scope="col" class="bp-col-us">BelegPilot.ai</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wo liegen Ihre Daten?</th><td>In der Cloud des Anbieters</td><td class="bp-col-us">Im eigenen Microsoft-365-Tenant</td></tr>
+            <tr><th scope="row">Abgleich</th><td>Meist Rechnung ↔ Bestellung</td><td class="bp-col-us">Rechnung ↔ Lieferschein ↔ Wiegekarte</td></tr>
+            <tr><th scope="row">Preisprüfung</th><td>Meist manuell durch die Buchhaltung</td><td class="bp-col-us">Automatisch gegen Angebot &amp; Listenpreis</td></tr>
+            <tr><th scope="row">Zuordnung</th><td>Allgemeine Kontierung</td><td class="bp-col-us">Automatisch nach Bauvorhaben &amp; Kostenstelle</td></tr>
+            <tr><th scope="row">Freigabe</th><td>Eigene App oder eigenes Portal</td><td class="bp-col-us">Direkt in Microsoft Teams</td></tr>
+            <tr><th scope="row">Ablage</th><td>Archiv beim Anbieter</td><td class="bp-col-us">GoBD-konform in Ihrem SharePoint</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bp-calc" id="bp-rechner">
+        <h3 class="bp-h3">Was spart BelegPilot bei Ihnen?</h3>
+        <label class="bp-field"><span>Eingangsbelege pro Monat</span><input type="number" id="calc-belege" value="300" min="10" max="20000" step="10" inputmode="numeric"></label>
+        <label class="bp-field"><span>Minuten pro Beleg heute (Erfassen, Prüfen, Ablegen)</span><input type="number" id="calc-min" value="6" min="1" max="60" step="1" inputmode="numeric"></label>
+        <label class="bp-field"><span>Stundensatz Buchhaltung in €</span><input type="number" id="calc-rate" value="45" min="10" max="200" step="5" inputmode="numeric"></label>
+        <div class="bp-calc-result" aria-live="polite">
+          <div><div class="bp-calc-val" id="calc-h">–</div><div class="bp-calc-lbl">Stunden pro Monat gespart</div></div>
+          <div><div class="bp-calc-val" id="calc-eur">–</div><div class="bp-calc-lbl">pro Jahr eingespart</div></div>
+        </div>
+        <p class="bp-calc-note">Schätzung auf Basis von 70&nbsp;% Zeitersparnis. Ihre genauen Werte ermitteln wir im Pilotprojekt.</p>
+        <a href="https://bookings.cloud.microsoft/book/BelegPilot@Landau4Consulting.de/?ismsaljsauthenabled" class="btn-primary bp-calc-cta">Ergebnis im Gespräch prüfen</a>
       </div>
     </div>
   </div>
@@ -733,6 +823,22 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
   btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // BelegPilot-Ersparnisrechner
+  (function () {
+    const ids = ['calc-belege', 'calc-min', 'calc-rate'];
+    const els = ids.map(id => document.getElementById(id));
+    if (els.some(e => !e)) return;
+    const fmt = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+    function calc() {
+      const [b, m, r] = els.map(e => Math.max(0, parseFloat(e.value) || 0));
+      const hours = b * m * 0.7 / 60;
+      document.getElementById('calc-h').textContent = fmt.format(hours) + ' h';
+      document.getElementById('calc-eur').textContent = fmt.format(hours * r * 12) + ' €';
+    }
+    els.forEach(e => e.addEventListener('input', calc));
+    calc();
+  })();
 
   // YouTube erst nach Klick laden (youtube-nocookie)
   document.getElementById('video-consent').addEventListener('click', function (e) {
