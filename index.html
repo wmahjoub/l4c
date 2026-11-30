@@ -205,10 +205,16 @@ a.leistung-card:hover .leistung-more { text-decoration:underline; }
 .dossierpilot { background: var(--bg); --accent:#2EC4B6; --accent-tx:#0B6E6E; --accent-bg:#E6F7F5; }
 .dossierpilot .bp-tag { border-color: rgba(46,196,182,.45); }
 .dossierpilot { --accent-lt:#5ED6CB; }
-.dp-modes { list-style:none; display:flex; flex-direction:column; gap:.6rem; margin:1.25rem 0 0; padding:0; }
-.dp-modes li { background:var(--white, #fff); border:1px solid var(--border); border-left:3px solid #2EC4B6; border-radius:0 8px 8px 0; padding:.75rem 1rem; font-size:.9rem; line-height:1.55; color:var(--muted); }
-.dp-modes strong { display:block; color:var(--navy); font-size:.95rem; margin-bottom:.1rem; }
-.dp-note { margin-top:.9rem; font-size:.72rem; line-height:1.5; color:rgba(255,255,255,.55); }
+.dp-ex-label { margin-top:1.4rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,.12); font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#2EC4B6; margin-bottom:.8rem; }
+.dp-ex-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+.dp-ex { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:1rem; display:flex; flex-direction:column; }
+.dp-ex-tag { font-size:.78rem; font-weight:700; color:#FFFFFF; line-height:1.35; margin-bottom:.5rem; }
+.dp-ex p { font-size:.8rem; line-height:1.55; color:rgba(255,255,255,.65); margin:0 0 .75rem; }
+.dp-ex-num { margin-top:auto; font-size:.85rem; color:rgba(255,255,255,.75); }
+.dp-ex-num strong { font-family:var(--serif); font-size:1.35rem; color:#2EC4B6; margin-right:.2rem; }
+.dp-ex-save { margin-top:.35rem; display:inline-block; align-self:flex-start; background:rgba(46,196,182,.15); color:#5ED6CB; font-size:.75rem; font-weight:700; padding:.2rem .55rem; border-radius:4px; }
+.dp-tenant { margin-top:1rem; font-size:.8rem; color:rgba(255,255,255,.6); text-align:center; }
+@media(max-width:600px){ .dp-ex-grid { grid-template-columns:1fr; } }
 .dossierpilot .bp-grid > .bp-card { order:-1; }
 
 /* BELEGPILOT – Erweiterungen */
@@ -558,11 +564,8 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
       <div>
         <div class="sec-label">Neu · Für die Pharmaindustrie</div>
         <h2 class="sec-title">DossierPilot.ai — CMC Dossier AI Writer für Modul 3</h2>
-        <p class="sec-sub" style="margin-bottom:0;">DossierPilot hält das Modul 3 Ihrer Zulassungsdossiers aktuell: Es liest Laborberichte, gleicht jeden Wert mit dem genehmigten Dossier ab und findet Fehler im Bestand – vollständig in Ihrer Microsoft-365-Umgebung.</p>
-        <ul class="dp-modes">
-          <li><strong>Aktualisieren</strong><span>Für zugelassene Produkte: genehmigtes Dossier aktuell halten – Änderungen mit Änderungsverfolgung in Word, Fehler im Bestand gefunden.</span></li>
-          <li><strong>Schreiben</strong><span>Für neue Produkte: neue Abschnitte 3.2.S und 3.2.P direkt auf Ihrer Word-Vorlage.</span></li>
-        </ul>
+        <p class="bp-problem">Laborberichte kommen als Scans, das genehmigte Dossier liegt in Word — und ob jeder Wert stimmt, merkt man oft erst bei der Rückfrage der Behörde.</p>
+        <p class="sec-sub" style="margin-bottom:0;">DossierPilot.ai liest jeden Laborbericht automatisch aus, gleicht jeden Wert mit dem genehmigten Dossier ab, trägt neue Daten mit Änderungsverfolgung in Word ein und findet Fehler im Bestand. Neue Abschnitte 3.2.S und 3.2.P schreibt es direkt auf Ihrer Word-Vorlage. Auftrag in Teams, Quelle je Wert, Freigabe durch Ihr Team — vollständig in Ihrem eigenen Microsoft-365-Tenant.</p>
         <div class="bp-tags">
           <span class="bp-tag">Modul 3 (CTD)</span>
           <span class="bp-tag">Stabilitätsdaten</span>
@@ -583,12 +586,22 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
         <div class="bp-step"><div class="bp-dot">3</div>Abgleich mit dem genehmigten Dossier</div>
         <div class="bp-step"><div class="bp-dot">4</div>Änderungen in Word, Quelle je Wert</div>
         <div class="bp-step"><div class="bp-dot">5</div>Prüfung und Freigabe durch Ihr Team</div>
-        <div class="bp-stats">
-          <div><div class="bp-stat-val">4 Min.</div><div class="bp-stat-lbl">bis zum Entwurf eines Abschnitts</div></div>
-          <div><div class="bp-stat-val">~80%</div><div class="bp-stat-lbl">weniger Aufwand je Abschnitt*</div></div>
-          <div><div class="bp-stat-val">0</div><div class="bp-stat-lbl">Externe Server</div></div>
+        <div class="dp-ex-label">Zwei Beispiele</div>
+        <div class="dp-ex-grid">
+          <div class="dp-ex">
+            <div class="dp-ex-tag">Aktualisieren · 3.2.P.8.3 Stabilitätsdaten</div>
+            <p>Neue Stabilitätsdaten mit Änderungsverfolgung in Word eingetragen, Befundliste für Fehler im Bestand – danach prüft Ihr Team und gibt frei.</p>
+            <div class="dp-ex-num"><strong>4 Min.</strong> statt 3 Stunden</div>
+            <div class="dp-ex-save">~80 % weniger Aufwand</div>
+          </div>
+          <div class="dp-ex">
+            <div class="dp-ex-tag">Schreiben · 3.2.P.3.5 Prozessvalidierung</div>
+            <p>Entwurf des neuen Abschnitts auf Ihrer Word-Vorlage, danach ca. 1 Personentag Prüfung durch Ihr Team.</p>
+            <div class="dp-ex-num"><strong>4 Min.</strong> statt 5 Personentagen</div>
+            <div class="dp-ex-save">~80 % weniger Aufwand</div>
+          </div>
         </div>
-        <p class="dp-note">* Beispielrechnung: Abschnitt 3.2.P.3.5 schreiben – 5 Personentage ohne, ca. 1 Personentag Prüfung mit DossierPilot.</p>
+        <p class="dp-tenant">0 externe Server – alles in Ihrem Microsoft-Tenant</p>
       </div>
     </div>
   </div>
