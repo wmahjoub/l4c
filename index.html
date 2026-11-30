@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Landau4Consulting – KI & Microsoft 365 Automatisierung</title>
-<meta name="description" content="Landau4Consulting GmbH – KI-gestützte Prozessautomatisierung mit Microsoft 365. Copilot, SharePoint, Power Platform, BelegPilot.ai.">
-<meta name="keywords" content="Microsoft 365 Automatisierung, KI Prozessautomatisierung, Power Platform, SharePoint Beratung, Copilot Strategie, BelegPilot, Landau4Consulting, l4c.ai">
+<meta name="description" content="Landau4Consulting GmbH – KI-gestützte Prozessautomatisierung mit Microsoft 365: Copilot-Einführung, KI-Agenten, SharePoint-Migration, Power Platform und BelegPilot.ai.">
+<meta name="keywords" content="Microsoft 365 Automatisierung, KI Prozessautomatisierung, Power Platform, SharePoint Migration, Copilot Einführung, KI-Agenten, Copilot Studio, BelegPilot, Landau4Consulting, l4c.ai">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Landau4Consulting GmbH">
 <meta name="theme-color" content="#FFFFFF">
@@ -49,7 +49,7 @@
       "telephone": "+49-89-693-141-100",
       "email": "info@landau4consulting.de",
       "areaServed": ["DE", "AT", "CH"],
-      "knowsAbout": ["Microsoft 365", "Power Platform", "KI-Automatisierung", "SharePoint", "Microsoft Copilot", "Power Automate", "Azure AI"],
+      "knowsAbout": ["Microsoft 365", "Power Platform", "KI-Automatisierung", "SharePoint", "SharePoint-Migration", "Microsoft Copilot", "Copilot Studio", "KI-Agenten", "Power Automate", "Azure OpenAI"],
       "sameAs": ["https://www.linkedin.com/company/81356568"]
     },
     {
@@ -175,14 +175,17 @@ section { padding: 80px 2rem; }
 
 /* LEISTUNGEN */
 .leistungen { background:var(--bg); }
-.leistungen-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+.leistungen-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; }
 .leistung-card { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:1.75rem; border-top:3px solid var(--accent); transition:box-shadow .2s; }
-.leistung-card:nth-child(2) { border-top-color:var(--navy); }
+.leistung-card:nth-child(2), .leistung-card:nth-child(3) { border-top-color:var(--navy); }
+a.leistung-card { display:flex; flex-direction:column; text-decoration:none; color:inherit; }
 .leistung-card:hover { box-shadow:0 8px 24px rgba(13,27,42,.08); }
 .leistung-cat { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-tx); margin-bottom:.75rem; }
-.leistung-card:nth-child(2) .leistung-cat { color:var(--navy); }
+.leistung-card:nth-child(2) .leistung-cat, .leistung-card:nth-child(3) .leistung-cat { color:var(--navy); }
 .leistung-card h3 { font-family:var(--serif); font-weight:700; font-size:1.1rem; color:var(--navy); line-height:1.3; margin-bottom:.6rem; }
 .leistung-card p { font-size:.86rem; color:var(--muted); line-height:1.7; }
+.leistung-more { margin-top:auto; padding-top:1rem; font-size:.86rem; font-weight:700; color:var(--accent-tx); }
+a.leistung-card:hover .leistung-more { text-decoration:underline; }
 
 /* BELEGPILOT */
 .belegpilot { background: var(--white); border-top:1px solid var(--border); }
@@ -376,7 +379,7 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
 <!-- STATS BAND (ohne Doppelungen zur BelegPilot-Karte) -->
 <div class="stats-band">
   <div class="stats-inner">
-    <div><div class="stat-val">7+</div><div class="stat-lbl">Jahre Microsoft-Erfahrung</div></div>
+    <div><div class="stat-val">9+</div><div class="stat-lbl">Jahre Microsoft-Erfahrung</div></div>
     <div><div class="stat-val">2–4</div><div class="stat-lbl">Wochen bis zum ersten Go-Live</div></div>
     <div><div class="stat-val">100%</div><div class="stat-lbl">in Ihrem eigenen M365-Tenant</div></div>
     <div><div class="stat-val">DACH</div><div class="stat-lbl">Kunden in DE · AT · CH</div></div>
@@ -390,21 +393,30 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
     <h2 class="sec-title">Wir liefern keine Konzepte — wir liefern Ergebnisse.</h2>
     <p class="sec-sub">Nativ in Microsoft 365, ohne neue Tools, ohne IT-Overhead.</p>
     <div class="leistungen-grid">
-      <div class="leistung-card">
+      <a class="leistung-card" href="/copilot-einfuehrung/">
         <div class="leistung-cat">KI-Strategie</div>
-        <h3>Microsoft Copilot Einführung für Unternehmen</h3>
-        <p>Copilot ist nur so gut wie die Strategie dahinter. Wir begleiten Sie von der Einführung über Governance bis zur Schulung — damit Ihre Teams KI produktiv und sicher einsetzen.</p>
-      </div>
-      <div class="leistung-card">
-        <div class="leistung-cat">Zusammenarbeit</div>
-        <h3>SharePoint-Beratung & Intranet-Optimierung</h3>
-        <p>Schluss mit Datei-Chaos und fehlenden Versionen. Wir bauen SharePoint-Strukturen, die wirklich genutzt werden — mit klaren Berechtigungen und automatisierten Prozessen.</p>
-      </div>
-      <div class="leistung-card">
+        <h3>Microsoft 365 Copilot einführen – mit Plan statt Lizenz-Blindflug</h3>
+        <p>Viele Unternehmen kaufen Copilot-Lizenzen – und nach drei Monaten nutzt sie kaum jemand. Wir sorgen dafür, dass Copilot sicher eingerichtet ist und im Alltag ankommt: mit sauberen Berechtigungen, Anwendungsfällen pro Abteilung und Schulungen, die hängen bleiben.</p>
+        <span class="leistung-more">Mehr erfahren →</span>
+      </a>
+      <a class="leistung-card" href="/ki-agenten/">
+        <div class="leistung-cat">KI-Agenten</div>
+        <h3>KI-Agenten mit Copilot Studio & Azure OpenAI</h3>
+        <p>Copilot beantwortet Fragen. Ein KI-Agent erledigt Aufgaben. Wir entwickeln Agenten, die Dokumente lesen, Daten abgleichen und Arbeitsschritte selbstständig anstoßen – direkt in Teams und vollständig in Ihrem eigenen Microsoft-365-Tenant.</p>
+        <span class="leistung-more">Mehr erfahren →</span>
+      </a>
+      <a class="leistung-card" href="/sharepoint-migration/">
+        <div class="leistung-cat">Migration</div>
+        <h3>SharePoint-Migration & Modernisierung</h3>
+        <p>Seit Juli 2026 bekommen SharePoint Server 2016 und 2019 keine Sicherheitsupdates mehr. Wir bringen Ihre Farm oder Ihren Fileserver sicher nach SharePoint Online und Teams – und ersetzen alte Formulare und Workflows durch Power Apps und Power Automate.</p>
+        <span class="leistung-more">Mehr erfahren →</span>
+      </a>
+      <a class="leistung-card" href="/prozessautomatisierung/">
         <div class="leistung-cat">Automatisierung</div>
-        <h3>Prozessautomatisierung mit Power Automate & PowerApps</h3>
-        <p>Excel-Listen, manuelle E-Mails, fehlende Übersichten — wir ersetzen das mit PowerApps, Power Automate und Power BI. Automatisiert, mobil, messbar.</p>
-      </div>
+        <h3>Prozessautomatisierung mit der Power Platform</h3>
+        <p>Excel-Listen per E-Mail, Freigaben im Postfach, Berichte von Hand: Wir ersetzen solche Abläufe durch digitale Prozesse mit Power Automate, Power Apps und Power BI – in Ihrer bestehenden Microsoft-365-Umgebung.</p>
+        <span class="leistung-more">Mehr erfahren →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -450,10 +462,10 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
     <div class="bp-grid">
       <div>
         <div class="sec-label">Neu · Für die Pharmaindustrie</div>
-        <h2 class="sec-title">DossierPilot.ai — CMC Dossier AI Writer für Module 3</h2>
-        <p class="sec-sub" style="margin-bottom:0;">DossierPilot hält das Module 3 Ihrer Zulassungsdossiers aktuell: Es liest Laborberichte, gleicht jeden Wert mit dem genehmigten Dossier ab, trägt Änderungen mit Änderungsverfolgung in Word ein und findet Fehler im Bestand. Neue Abschnitte 3.2.S und 3.2.P schreibt es direkt auf Ihrer Word-Vorlage. Vollständig in Ihrer Microsoft-365-Umgebung.</p>
+        <h2 class="sec-title">DossierPilot.ai — CMC Dossier AI Writer für Modul 3</h2>
+        <p class="sec-sub" style="margin-bottom:0;">DossierPilot hält das Modul 3 Ihrer Zulassungsdossiers aktuell: Es liest Laborberichte, gleicht jeden Wert mit dem genehmigten Dossier ab, trägt Änderungen mit Änderungsverfolgung in Word ein und findet Fehler im Bestand. Neue Abschnitte 3.2.S und 3.2.P schreibt es direkt auf Ihrer Word-Vorlage. Vollständig in Ihrer Microsoft-365-Umgebung.</p>
         <div class="bp-tags">
-          <span class="bp-tag">Module 3 (CTD)</span>
+          <span class="bp-tag">Modul 3 (CTD)</span>
           <span class="bp-tag">Stabilitätsdaten</span>
           <span class="bp-tag">Spezifikationen</span>
           <span class="bp-tag">Variations</span>
@@ -548,35 +560,35 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
     <p class="sec-sub">Ein eingespieltes Team aus Microsoft-Spezialisten, Prozessexperten und Entwicklern — mit einem gemeinsamen Ziel: Ihre Digitalisierung messbar voranzutreiben.</p>
     <div class="team-grid">
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/wael-landau.png" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/wael-landau.png" alt="Porträt Wael Landau" width="80" height="80" loading="lazy" decoding="async">
         <h3>Wael Landau</h3><p>Founder & Managing Director</p>
       </div>
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/carina-rosso.jpg" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/carina-rosso.jpg" alt="Porträt Carina Rosso" width="80" height="80" loading="lazy" decoding="async">
         <h3>Carina Rosso</h3><p>Product Owner</p>
       </div>
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/Nicole_l4c.jpg" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/Nicole_l4c.jpg" alt="Porträt Nicole Schmierl" width="80" height="80" loading="lazy" decoding="async">
         <h3>Nicole Schmierl</h3><p>Sales &amp; Business Development</p>
       </div>
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/cornelia-vogel.png" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/cornelia-vogel.png" alt="Porträt Cornelia Vogel-Bunke" width="80" height="80" loading="lazy" decoding="async">
         <h3>Cornelia Vogel-Bunke</h3><p>Project Manager</p>
       </div>
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/dania-shahadat.jpg" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/dania-shahadat.jpg" alt="Porträt Dania Shahadat" width="80" height="80" loading="lazy" decoding="async">
         <h3>Dania Shahadat</h3><p>Project Manager</p>
       </div>
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/rihab-hamila.png" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/rihab-hamila.png" alt="Porträt Rihab Hamila" width="80" height="80" loading="lazy" decoding="async">
         <h3>Rihab Hamila</h3><p>Power Platform Developer</p>
       </div>
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/hala-kharroubi.png" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/hala-kharroubi.png" alt="Porträt Hala Kharroubi" width="80" height="80" loading="lazy" decoding="async">
         <h3>Hala Kharroubi</h3><p>Power Platform Developer</p>
       </div>
       <div class="team-card">
-        <img class="team-avatar" src="assets/images/team/ahmad-issa.jpg" alt="" width="80" height="80" loading="lazy" decoding="async">
+        <img class="team-avatar" src="assets/images/team/ahmad-issa.jpg" alt="Porträt Ahmad Issa" width="80" height="80" loading="lazy" decoding="async">
         <h3>Ahmad Issa</h3><p>Power Platform Developer</p>
       </div>
     </div>
@@ -675,9 +687,10 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
     <div class="footer-col">
       <h2>Leistungen</h2>
       <ul>
-        <li><a href="#leistungen">Microsoft Copilot</a></li>
-        <li><a href="#leistungen">SharePoint</a></li>
-        <li><a href="#leistungen">Power Platform</a></li>
+        <li><a href="/copilot-einfuehrung/">Copilot-Einführung</a></li>
+        <li><a href="/ki-agenten/">KI-Agenten</a></li>
+        <li><a href="/sharepoint-migration/">SharePoint-Migration</a></li>
+        <li><a href="/prozessautomatisierung/">Prozessautomatisierung</a></li>
         <li><a href="#belegpilot">BelegPilot.ai</a></li>
         <li><a href="#dossierpilot">DossierPilot.ai</a></li>
       </ul>
