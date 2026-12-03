@@ -348,6 +348,31 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
 .footer-bottom a { color:rgba(255,255,255,.6); text-decoration:none; }
 .footer-bottom a:hover { color:var(--white); }
 
+
+/* DROPDOWN-MENÜ */
+.mobile-menu { max-height:calc(100vh - 68px); max-height:calc(100dvh - 68px); overflow-y:auto; }
+
+.nav-dd { position:relative; }
+.nav-dd-btn { background:none; border:none; cursor:pointer; font:inherit; color:var(--muted); font-size:.88rem; font-weight:500; display:flex; align-items:center; gap:.35rem; padding:.5rem 0; }
+.nav-dd-btn::after { content:''; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s; }
+.nav-dd:hover .nav-dd-btn, .nav-dd.open .nav-dd-btn { color:var(--navy); }
+.nav-dd.open .nav-dd-btn::after { transform:rotate(-135deg) translateY(-1px); }
+.nav-dd-panel { position:absolute; top:calc(100% + 14px); left:50%; transform:translateX(-50%) translateY(6px); background:var(--white); border:1px solid var(--border); border-radius:10px; box-shadow:0 14px 40px rgba(13,27,42,.14); padding:.6rem; min-width:340px; opacity:0; visibility:hidden; transition:opacity .18s, transform .18s, visibility .18s; z-index:110; }
+.nav-dd-panel::before { content:''; position:absolute; left:0; right:0; top:-16px; height:16px; }
+.nav-dd:hover .nav-dd-panel, .nav-dd.open .nav-dd-panel, .nav-dd:focus-within .nav-dd-panel { opacity:1; visibility:visible; transform:translateX(-50%) translateY(0); }
+.nav-links .nav-dd-panel a { display:flex; gap:.8rem; align-items:center; padding:.7rem .8rem; border-radius:7px; color:var(--navy); text-decoration:none; }
+.nav-links .nav-dd-panel a:hover { background:var(--bg); color:var(--navy); }
+.dd-t { display:block; font-weight:700; font-size:.9rem; line-height:1.25; }
+.dd-s { display:block; font-weight:400; font-size:.8rem; color:var(--muted); line-height:1.35; margin-top:.15rem; }
+.dd-ic { flex:0 0 40px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; }
+.dd-ic img { width:40px; height:40px; object-fit:contain; }
+.dd-num { flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--accent-bg); color:var(--accent-tx); font-weight:700; font-size:.78rem; display:flex; align-items:center; justify-content:center; }
+.nav-links .nav-dd-panel a.dd-all { border-top:1px solid var(--border); border-radius:0 0 7px 7px; margin-top:.3rem; font-size:.84rem; font-weight:600; color:var(--accent-tx); justify-content:flex-start; }
+.dd-ext { font-size:.75rem; color:var(--muted); margin-left:.25rem; font-weight:400; }
+.mobile-menu .mob-group { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-tx); padding:.9rem 0 .2rem; }
+.mobile-menu a.mob-sub { padding:.6rem 0 .6rem .9rem; font-size:.95rem; display:flex; align-items:center; gap:.6rem; }
+.mobile-menu a.mob-sub img { width:28px; height:28px; object-fit:contain; }
+
 /* MOBILE */
 @media(max-width:900px) {
   .leistungen-grid { grid-template-columns:1fr; }
@@ -380,9 +405,21 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
 <nav aria-label="Hauptnavigation">
   <a href="/" class="nav-logo"><img src="assets/images/logo-navy.png" alt="Landau4Consulting – zur Startseite"></a>
   <ul class="nav-links">
-    <li><a href="#leistungen">Leistungen</a></li>
-    <li><a href="#belegpilot">BelegPilot.ai</a></li>
-    <li><a href="#dossierpilot">DossierPilot.ai</a></li>
+    <li class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Leistungen</button>
+      <div class="nav-dd-panel">
+        <a href="/copilot-einfuehrung/"><span class="dd-num">01</span><span><span class="dd-t">Copilot-Einführung</span><span class="dd-s">Microsoft 365 Copilot sicher einführen</span></span></a>
+        <a href="/ki-agenten/"><span class="dd-num">02</span><span><span class="dd-t">KI-Agenten</span><span class="dd-s">Mit Copilot Studio &amp; Azure OpenAI</span></span></a>
+        <a href="/sharepoint-migration/"><span class="dd-num">03</span><span><span class="dd-t">SharePoint-Migration</span><span class="dd-s">Nach SharePoint Online &amp; Teams</span></span></a>
+        <a href="/prozessautomatisierung/"><span class="dd-num">04</span><span><span class="dd-t">Prozessautomatisierung</span><span class="dd-s">Power Automate, Power Apps &amp; Power BI</span></span></a>
+        <a href="#leistungen" class="dd-all">Alle Leistungen im Überblick →</a>
+      </div>
+    </li>
+    <li class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Produkte</button>
+      <div class="nav-dd-panel">
+        <a href="https://belegpilot.ai/" target="_blank" rel="noopener"><span class="dd-ic"><img src="/assets/images/belegpilot-icon.png" alt="" width="40" height="40"></span><span><span class="dd-t">BelegPilot.ai<span class="dd-ext">↗</span></span><span class="dd-s">KI-Rechnungsprüfung für Bauunternehmen</span></span></a>
+        <a href="https://dossierpilot.ai/" target="_blank" rel="noopener"><span class="dd-ic"><img src="/assets/images/dossierpilot-icon.png" alt="" width="40" height="40"></span><span><span class="dd-t">DossierPilot.ai<span class="dd-ext">↗</span></span><span class="dd-s">KI-Agent für Regulatory Affairs &amp; CMC</span></span></a>
+      </div>
+    </li>
     <li><a href="#referenzen">Referenzen</a></li>
     <li><a href="#team">Team</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -393,9 +430,14 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="#leistungen">Leistungen</a>
-  <a href="#belegpilot">BelegPilot.ai</a>
-  <a href="#dossierpilot">DossierPilot.ai</a>
+  <div class="mob-group">Leistungen</div>
+  <a href="/copilot-einfuehrung/" class="mob-sub">Copilot-Einführung</a>
+  <a href="/ki-agenten/" class="mob-sub">KI-Agenten</a>
+  <a href="/sharepoint-migration/" class="mob-sub">SharePoint-Migration</a>
+  <a href="/prozessautomatisierung/" class="mob-sub">Prozessautomatisierung</a>
+  <div class="mob-group">Produkte</div>
+  <a href="https://belegpilot.ai/" target="_blank" rel="noopener" class="mob-sub"><img src="/assets/images/belegpilot-icon.png" alt="" width="28" height="28">BelegPilot.ai</a>
+  <a href="https://dossierpilot.ai/" target="_blank" rel="noopener" class="mob-sub"><img src="/assets/images/dossierpilot-icon.png" alt="" width="28" height="28">DossierPilot.ai</a>
   <a href="#referenzen">Referenzen</a>
   <a href="#team">Team</a>
   <a href="#faq">FAQ</a>
@@ -878,6 +920,15 @@ footer { background:var(--navy-mid); padding:3rem 2rem 2rem; color:rgba(255,255,
     iframe.allowFullscreen = true;
     document.getElementById('video-wrap').replaceChildren(iframe);
   });
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.nav-dd');
+  function closeAll(ex){dds.forEach(function(d){if(d!==ex){d.classList.remove('open');d.querySelector('.nav-dd-btn').setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var b=d.querySelector('.nav-dd-btn');b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))closeAll();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
 </script>
 </body>
 </html>
