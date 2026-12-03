@@ -80,9 +80,21 @@
 <nav aria-label="Hauptnavigation">
   <a href="/" class="nav-logo"><img src="/assets/images/logo-navy.png" alt="Landau4Consulting – zur Startseite"></a>
   <ul class="nav-links">
-    <li><a href="/#leistungen">Leistungen</a></li>
-    <li><a href="/#belegpilot">BelegPilot.ai</a></li>
-    <li><a href="/#dossierpilot">DossierPilot.ai</a></li>
+    <li class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Leistungen</button>
+      <div class="nav-dd-panel">
+        <a href="/copilot-einfuehrung/"><span class="dd-num">01</span><span><span class="dd-t">Copilot-Einführung</span><span class="dd-s">Microsoft 365 Copilot sicher einführen</span></span></a>
+        <a href="/ki-agenten/"><span class="dd-num">02</span><span><span class="dd-t">KI-Agenten</span><span class="dd-s">Mit Copilot Studio &amp; Azure OpenAI</span></span></a>
+        <a href="/sharepoint-migration/"><span class="dd-num">03</span><span><span class="dd-t">SharePoint-Migration</span><span class="dd-s">Nach SharePoint Online &amp; Teams</span></span></a>
+        <a href="/prozessautomatisierung/"><span class="dd-num">04</span><span><span class="dd-t">Prozessautomatisierung</span><span class="dd-s">Power Automate, Power Apps &amp; Power BI</span></span></a>
+        <a href="/#leistungen" class="dd-all">Alle Leistungen im Überblick →</a>
+      </div>
+    </li>
+    <li class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Produkte</button>
+      <div class="nav-dd-panel">
+        <a href="https://belegpilot.ai/" target="_blank" rel="noopener"><span class="dd-ic"><img src="/assets/images/belegpilot-icon.png" alt="" width="40" height="40"></span><span><span class="dd-t">BelegPilot.ai<span class="dd-ext">↗</span></span><span class="dd-s">KI-Rechnungsprüfung für Bauunternehmen</span></span></a>
+        <a href="https://dossierpilot.ai/" target="_blank" rel="noopener"><span class="dd-ic"><img src="/assets/images/dossierpilot-icon.png" alt="" width="40" height="40"></span><span><span class="dd-t">DossierPilot.ai<span class="dd-ext">↗</span></span><span class="dd-s">KI-Agent für Regulatory Affairs &amp; CMC</span></span></a>
+      </div>
+    </li>
     <li><a href="/#referenzen">Referenzen</a></li>
     <li><a href="/#team">Team</a></li>
     <li><a href="/#faq">FAQ</a></li>
@@ -93,9 +105,14 @@
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/#leistungen">Leistungen</a>
-  <a href="/#belegpilot">BelegPilot.ai</a>
-  <a href="/#dossierpilot">DossierPilot.ai</a>
+  <div class="mob-group">Leistungen</div>
+  <a href="/copilot-einfuehrung/" class="mob-sub">Copilot-Einführung</a>
+  <a href="/ki-agenten/" class="mob-sub">KI-Agenten</a>
+  <a href="/sharepoint-migration/" class="mob-sub">SharePoint-Migration</a>
+  <a href="/prozessautomatisierung/" class="mob-sub">Prozessautomatisierung</a>
+  <div class="mob-group">Produkte</div>
+  <a href="https://belegpilot.ai/" target="_blank" rel="noopener" class="mob-sub"><img src="/assets/images/belegpilot-icon.png" alt="" width="28" height="28">BelegPilot.ai</a>
+  <a href="https://dossierpilot.ai/" target="_blank" rel="noopener" class="mob-sub"><img src="/assets/images/dossierpilot-icon.png" alt="" width="28" height="28">DossierPilot.ai</a>
   <a href="/#referenzen">Referenzen</a>
   <a href="/#team">Team</a>
   <a href="/#faq">FAQ</a>
@@ -273,6 +290,15 @@
   btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+</script>
+<script>
+(function(){
+  var dds=document.querySelectorAll('.nav-dd');
+  function closeAll(ex){dds.forEach(function(d){if(d!==ex){d.classList.remove('open');d.querySelector('.nav-dd-btn').setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){var b=d.querySelector('.nav-dd-btn');b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))closeAll();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
 </script>
 </body>
 </html>
